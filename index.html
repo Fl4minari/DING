@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191919" />
+    <title>DING — найди свою игру и компанию</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Inter:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="ding-canvas" id="dingCanvas">
+      <header class="header">
+        <img class="logo" src="assets/DINGlogo.svg" alt="DING" />
+        <button class="login" type="button">Войти</button>
+      </header>
+
+      <section class="hero" aria-label="Главный экран" id="hero">
+        <h1 class="hero-title">
+          Игры и<br />тиммейты<br /><span>по твоим</span><br />интересам
+        </h1>
+        <button class="find-button" type="button">Найти</button>
+        <div class="hero-card hero-card-left" data-card="0" data-slot="left">
+          <div class="hero-card-inner">
+            <div class="hero-card-face hero-card-back">
+              <img src="assets/cardpurple.png" alt="" />
+            </div>
+            <div class="hero-card-face hero-card-front">
+              <!-- Замени game-01.mp4 на свой файл в assets/videos/ -->
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="assets/cardpurple.png"
+                data-video-src="assets/videos/game-01.mp4"
+              ></video>
+            </div>
+          </div>
+        </div>
+        <div
+          class="hero-card hero-card-center"
+          data-card="1"
+          data-slot="center"
+        >
+          <div class="hero-card-inner">
+            <div class="hero-card-face hero-card-back">
+              <img src="assets/cardgold.png" alt="" />
+            </div>
+            <div class="hero-card-face hero-card-front">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="assets/cardgold.png"
+                data-video-src="assets/videos/game-02.mp4"
+              ></video>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card hero-card-right" data-card="2" data-slot="right">
+          <div class="hero-card-inner">
+            <div class="hero-card-face hero-card-back">
+              <img src="assets/bluecard2.png" alt="" />
+            </div>
+            <div class="hero-card-face hero-card-front">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="assets/bluecard2.png"
+                data-video-src="assets/videos/game-03.mp4"
+              ></video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature feature-one" id="featureOne">
+        <p class="feature-copy">
+          <span>Умные рекомендации</span><br />на основе твоих вкусов<br />и
+          чувств<br /><br /><span>Шейринг игровых</span><br />моментов и
+          <span>обсуждение</span><br />игр<br /><br /><span
+            >Игроки и комьюнити,</span
+          ><br />с которыми тебе<br />комфортно
+        </p>
+        <div class="mascot-switch" aria-label="Динги">
+          <!-- Замена на свою анимацию: положи WEBM в assets/videos/ и укажи путь в data-video-src.
+             Если видео нет, автоматически остаются SVG-заглушки ниже. -->
+          <video
+            class="mascot-motion mascot-motion-default"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/Defaultding.svg"
+            data-video-src="assets/videos/Cat_Ding_Default.webm"
+          ></video>
+          <video
+            class="mascot-motion mascot-motion-arrows"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/Arrowsding.svg"
+            data-video-src="assets/videos/Cat_Ding_Arrows.webm"
+          ></video>
+          <img
+            class="mascot mascot-default"
+            src="assets/Defaultding.svg"
+            alt="Динги"
+          />
+          <img
+            class="mascot mascot-arrows"
+            src="assets/Arrowsding.svg"
+            alt=""
+          />
+        </div>
+      </section>
+
+      <section class="feature feature-two" id="featureTwo">
+        <p class="feature-copy feature-two-copy">
+          Это Динги — твой<br /><span>персональный помощник</span> в<br />поиске
+          игр и тиммейтов
+        </p>
+      </section>
+
+      <section class="feature feature-three" id="featureThree">
+        <img
+          class="block block-one"
+          src="assets/block1.png"
+          alt=""
+          data-rise-block
+        />
+        <p class="feature-copy feature-three-copy">
+          Расскажи <span>о себе.</span> Вместо<br />стандартных фильтров мы<br />используем
+          <span>умные<br />рекомендации</span>
+        </p>
+      </section>
+
+      <section class="feature feature-four" id="featureFour">
+        <p class="feature-copy">
+          Подобранные игры<br />основываются
+          <span>на твоем<br />характере, вкусах и<br />интересах.</span> Среди
+          них<br />найдется то, что тебе нужно
+        </p>
+        <div class="stack-cards" aria-hidden="true">
+          <img src="assets/bluecard2.png" alt="" />
+          <img src="assets/cardpurple.png" alt="" />
+          <img src="assets/cardgold.png" alt="" />
+        </div>
+      </section>
+
+      <section class="rarity" id="raritySection">
+        <div class="rarity-cards">
+          <button
+            class="rarity-card rarity-purple"
+            type="button"
+            aria-label="Перевернуть фиолетовую карточку"
+          >
+            <span class="rarity-card-inner">
+              <span class="rarity-card-face rarity-card-back"
+                ><img src="assets/cardpurple.png" alt=""
+              /></span>
+              <span class="rarity-card-face rarity-card-front"
+                ><img src="assets/game1.png" alt=""
+              /></span>
+            </span>
+          </button>
+          <button
+            class="rarity-card rarity-gold"
+            type="button"
+            aria-label="Перевернуть золотую карточку"
+          >
+            <span class="rarity-card-inner">
+              <span class="rarity-card-face rarity-card-back"
+                ><img src="assets/cardgold.png" alt=""
+              /></span>
+              <span class="rarity-card-face rarity-card-front"
+                ><img src="assets/game2.png" alt=""
+              /></span>
+            </span>
+          </button>
+          <button
+            class="rarity-card rarity-blue"
+            type="button"
+            aria-label="Перевернуть синюю карточку"
+          >
+            <span class="rarity-card-inner">
+              <span class="rarity-card-face rarity-card-back"
+                ><img src="assets/bluecard2.png" alt=""
+              /></span>
+              <span class="rarity-card-face rarity-card-front"
+                ><img src="assets/game3.png" alt=""
+              /></span>
+            </span>
+          </button>
+        </div>
+        <p class="rarity-copy">
+          <span>Карточки игр</span> делятся на <span>редкости,</span> которые
+          показывают,<br />насколько близки тебе те или иные проекты.
+        </p>
+      </section>
+
+      <section class="feature game-feature" id="gameFeature">
+        <img
+          class="block block-two game-card-placeholder"
+          src="assets/block2.png"
+          alt=""
+          data-game-card
+        />
+        <p class="feature-copy">
+          <span>Узнай о<br />выбранной игре,</span
+          ><br />благодаря<br />отзывам,<br />обсуждениям и<br />моментам
+        </p>
+      </section>
+
+      <section class="feature community-feature" id="communityFeature">
+        <img class="block block-three" src="assets/block3.png" alt="" />
+        <p class="feature-copy">
+          Знакомься с другими<br />игроками. Найди
+          <span>свою<br />компанию</span> или<br /><span
+            >любителей необычных<br />игр</span
+          >
+        </p>
+      </section>
+
+      <footer class="footer">
+        <img class="footer-shape" src="assets/footer.svg" alt="" />
+        <button class="footer-button" type="button">Перейти в Динг</button>
+        <!-- Подвал использует то же видео Cat_Ding_Default.webm, что и основной кот. -->
+        <video
+          class="footer-mascot-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          data-video-src="assets/videos/Cat_Ding_Default.webm"
+          aria-label="Динги"
+        ></video>
+        <div class="footer-brand">DING</div>
+        <p class="footer-address">Санкт-Петербург,<br />ул Улицева 132</p>
+        <p class="footer-contact">+7-921-922-92-29<br />gmail@gmail.com</p>
+      </footer>
+    </main>
+
+    <!-- GSAP управляет последовательностями, привязанными к прокрутке. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="scripts.js"></script>
+  </body>
+</html>

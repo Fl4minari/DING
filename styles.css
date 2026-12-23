@@ -1,0 +1,905 @@
+:root {
+  --bg: #191919;
+  --yellow: #ffd113;
+  --white: #f7f7f7;
+  --instrument: "Instrument Sans", Arial, sans-serif;
+  --inter: "Inter", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+}
+body {
+  color: var(--white);
+}
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+/* The canvas keeps the exact proportions of the 1920 × 9259 Figma frame. */
+.ding-canvas {
+  width: min(100%, 1920px);
+  aspect-ratio: 1920 / 9389;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--bg);
+  color: var(--white);
+  isolation: isolate;
+}
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5.5cqw;
+  z-index: 5;
+}
+.logo {
+  position: absolute;
+  left: 2.9%;
+  top: 1.25cqw;
+  width: 11%;
+  height: auto;
+  display: block;
+}
+.login {
+  position: absolute;
+  right: 2.4%;
+  top: 1.55cqw;
+  width: 6.4%;
+  height: 2.7cqw;
+  min-height: 0;
+  border-radius: 0.65cqw;
+  background: #e5e5e5;
+  color: #171717;
+  font: 600 1.25cqw var(--instrument);
+  padding: 0;
+}
+
+.hero {
+  position: absolute;
+  inset: 0;
+}
+.hero-title {
+  position: absolute;
+  left: 2.5%;
+  top: 2.5%;
+  width: 31%;
+  margin: 0;
+  text-align: center;
+  color: var(--white);
+  font: 700 4.6875cqw/1.04 var(--inter);
+  letter-spacing: -0.035em;
+}
+.hero-title span {
+  color: var(--yellow);
+}
+.find-button {
+  position: absolute;
+  left: 4.8%;
+  top: 7.95%;
+  width: 26.4%;
+  height: 1.42%;
+  border-radius: 4cqw;
+  background: var(--yellow);
+  color: #111;
+  font: 700 1.8cqw var(--instrument);
+}
+.hero-side,
+.hero-main-card {
+  position: absolute;
+  object-fit: contain;
+  display: block;
+}
+.hero-side-left {
+  left: 39.2%;
+  top: 2.05%;
+  width: 17.2%;
+  height: auto;
+  aspect-ratio: 370 / 499;
+}
+.hero-main-card {
+  left: 59.1%;
+  top: 2.75%;
+  width: 20.1%;
+  height: auto;
+  aspect-ratio: 426 / 575;
+}
+.hero-side-right {
+  left: 80.1%;
+  top: 2.05%;
+  width: 17.2%;
+  height: auto;
+  aspect-ratio: 370 / 499;
+  transform: scaleX(-1);
+}
+
+.feature {
+  position: absolute;
+  width: 100%;
+}
+.feature-copy {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  font: 700 2.55cqw/1.16 var(--inter);
+  letter-spacing: -0.025em;
+  text-align: center;
+  color: var(--white);
+}
+.feature-copy span,
+.rarity-copy span {
+  color: var(--yellow);
+}
+.mascot,
+.block {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  height: auto;
+}
+
+.feature-one {
+  top: 13.2643%;
+  height: 8.1854%;
+}
+.feature-one .feature-copy {
+  left: 10.8%;
+  width: 35%;
+  text-align: left;
+}
+.feature-one .mascot {
+  left: 60.5%;
+  top: 0.3%;
+  width: 31%;
+}
+
+.feature-two {
+  top: 24.7041%;
+  height: 7.1992%;
+}
+.feature-two .mascot {
+  left: 8.4%;
+  top: 0;
+  width: 31%;
+}
+.feature-two .feature-copy {
+  left: 50%;
+  width: 40%;
+}
+
+.feature-three {
+  top: 36%;
+  height: 7.1006%;
+}
+.feature-three .block {
+  left: 10%;
+  top: 0;
+  width: 27.5%;
+}
+.feature-three .feature-copy {
+  left: 50%;
+  width: 39%;
+}
+
+.feature-four {
+  top: 46.355%;
+  height: 7.9882%;
+}
+.feature-four .feature-copy {
+  left: 8%;
+  width: 39%;
+}
+.stack-cards {
+  position: absolute;
+  left: 59.5%;
+  top: 0;
+  width: 30.5%;
+  aspect-ratio: 528 / 629;
+}
+.stack-cards img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.stack-cards img:nth-child(1) {
+  transform: translate(8%, 4%);
+}
+.stack-cards img:nth-child(2) {
+  transform: translate(3%, 2%) rotate(-1deg);
+}
+.stack-cards img:nth-child(3) {
+  transform: rotate(-9deg);
+}
+
+.rarity {
+  position: absolute;
+  left: 0;
+  top: 57.598%;
+  width: 100%;
+  height: 9.5661%;
+}
+.rarity-cards {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34cqw;
+}
+.rarity-cards img {
+  position: absolute;
+  object-fit: contain;
+  height: auto;
+}
+.rarity-purple {
+  left: 6.4%;
+  top: 0;
+  width: 22%;
+}
+.rarity-gold {
+  left: 34.8%;
+  top: 0;
+  width: 28%;
+}
+.rarity-blue {
+  left: 69%;
+  top: 0;
+  width: 22%;
+}
+.rarity-copy {
+  position: absolute;
+  top: 36cqw;
+  left: 7%;
+  width: 86%;
+  margin: 0;
+  text-align: center;
+  font: 700 2.45cqw/1.15 var(--inter);
+  letter-spacing: -0.025em;
+}
+
+.game-feature {
+  top: 70.418%;
+  height: 7.6923%;
+}
+.game-feature .block {
+  left: 6.4%;
+  top: 0;
+  width: 50.5%;
+}
+.game-feature .feature-copy {
+  left: 65%;
+  width: 30%;
+}
+
+.community-feature {
+  top: 81.365%;
+  height: 7.5937%;
+}
+.community-feature .block {
+  left: 15.8%;
+  top: 0;
+  width: 27.5%;
+}
+.community-feature .feature-copy {
+  left: 57%;
+  width: 37%;
+}
+
+.footer {
+  position: absolute;
+  left: 0;
+  top: 90.0394%;
+  width: 100%;
+  height: 9.9606%;
+}
+.footer-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 0;
+}
+.footer-button {
+  position: absolute;
+  left: 19.8%;
+  top: 25%;
+  width: 26.5%;
+  height: 14.5%;
+  border-radius: 3cqw;
+  background: var(--yellow);
+  color: #101010;
+  font: 700 1.75cqw var(--instrument);
+  z-index: 1;
+}
+.footer-mascot {
+  position: absolute;
+  left: 56.8%;
+  top: 4%;
+  width: 20%;
+  height: 34%;
+  object-fit: contain;
+  z-index: 1;
+}
+.footer-brand {
+  position: absolute;
+  left: 44%;
+  top: 69%;
+  width: 12%;
+  text-align: center;
+  color: #111;
+  font: 700 4.3cqw/1 var(--instrument);
+  letter-spacing: -0.06em;
+  z-index: 1;
+}
+.footer-address,
+.footer-contact {
+  position: absolute;
+  top: 81%;
+  margin: 0;
+  width: 32%;
+  color: #111;
+  text-align: center;
+  font: 700 1.75cqw/1.18 var(--inter);
+  letter-spacing: -0.04em;
+  z-index: 1;
+}
+.footer-address {
+  left: 9%;
+}
+.footer-contact {
+  left: 59%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== DING motion layer ===== */
+.hero-card {
+  position: absolute;
+  top: 2.05%;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+.hero-card-left {
+  left: 39.2%;
+  width: 17.2%;
+}
+.hero-card-center {
+  left: 59.1%;
+  top: 2.75%;
+  width: 20.1%;
+  z-index: 4;
+}
+.hero-card-right {
+  left: 80.1%;
+  width: 17.2%;
+}
+.hero-card-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 426 / 575;
+  transform-style: preserve-3d;
+}
+.hero-card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.hero-card-face img,
+.hero-card-face video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-card-front {
+  transform: rotateY(180deg);
+}
+.hero-card-front video {
+  background: #222;
+}
+.hero-card[data-slot="left"] {
+  left: 39.2%;
+  top: 2.05%;
+  width: 17.2%;
+}
+.hero-card[data-slot="center"] {
+  left: 59.1%;
+  top: 2.75%;
+  width: 20.1%;
+  z-index: 4;
+}
+.hero-card[data-slot="right"] {
+  left: 80.1%;
+  top: 2.05%;
+  width: 17.2%;
+}
+
+.mascot-switch {
+  position: absolute;
+  left: 40%;
+  top: -12%;
+  width: 62%;
+}
+.mascot-switch .mascot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.mascot-switch .mascot-default {
+  position: relative;
+  opacity: 1;
+}
+.mascot-switch .mascot-arrows {
+  opacity: 0;
+}
+.feature-copy,
+.feature .mascot,
+.feature .block,
+.stack-cards img,
+.rarity-cards img {
+  will-change: transform, opacity;
+}
+
+/* Сохраняем пропорции макета 1920 × 9259: они совпадают с предоставленным мобильным фреймом. */
+@media (max-width: 700px) {
+  .hero-card[data-slot="left"] {
+    left: 39.2%;
+    width: 17.2%;
+  }
+  .hero-card[data-slot="center"] {
+    left: 59.1%;
+    width: 20.1%;
+  }
+  .hero-card[data-slot="right"] {
+    left: 80.1%;
+    width: 17.2%;
+  }
+  .hero-card-inner {
+    aspect-ratio: 426 / 575;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card,
+  .hero-card-inner,
+  .feature-copy,
+  .mascot,
+  .block,
+  .stack-cards img,
+  .rarity-cards img {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== DING transition revision 2 ===== */
+.mascot-switch {
+  z-index: 3;
+}
+.mascot-switch .mascot-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+.mascot-switch .mascot-motion-default {
+  z-index: 2;
+}
+.mascot-switch .mascot-motion-arrows {
+  z-index: 3;
+}
+.feature-two .mascot-static {
+  display: none;
+}
+.feature-two .feature-two-copy {
+  opacity: 0;
+  visibility: hidden;
+}
+.feature-three .feature-three-copy {
+  opacity: 1;
+}
+.stack-cards {
+  z-index: 2;
+}
+.stack-cards img {
+  transform-origin: 50% 50%;
+}
+
+/* Revision 3: delayed transitions and clickable rarity-card flips */
+/* Keep the first block's text available to the soft GSAP reveal. */
+.feature-two .feature-two-copy {
+  opacity: 1;
+  visibility: visible;
+}
+.rarity-card {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1400px;
+}
+.rarity-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.rarity-card-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rarity-card-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.rarity-card-front {
+  transform: rotateY(180deg);
+}
+.rarity-card.rarity-purple {
+  left: 6.4%;
+  top: 0;
+  width: 22%;
+  height: 100%;
+}
+.rarity-card.rarity-gold {
+  left: 34.8%;
+  top: 0;
+  width: 28%;
+  height: 100%;
+}
+.rarity-card.rarity-blue {
+  left: 69%;
+  top: 0;
+  width: 22%;
+  height: 100%;
+}
+.rarity-card:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+/* Точная вертикальная посадка Динги на уровне текста второго экрана. */
+.mascot-switch {
+  transform-origin: 50% 50%;
+}
+.mascot-switch .mascot-motion {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.mascot-switch .mascot-motion.is-playing {
+  opacity: 1;
+}
+.footer-mascot-video {
+  position: absolute;
+  left: 56.8%;
+  top: 4%;
+  width: 20%;
+  height: 34%;
+  object-fit: contain;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.footer-mascot-video.is-playing {
+  opacity: 1;
+}
+
+/* DING custom mascot videos: default on first screen, arrows pose during the move; footer reuses Default. */
+.mascot-switch .mascot-motion-default {
+  z-index: 2;
+}
+.mascot-switch .mascot-motion-arrows {
+  z-index: 3;
+}
+.mascot-switch .mascot-motion.is-playing {
+  opacity: 1;
+}
+.mascot-switch .mascot-motion-arrows {
+  opacity: 0;
+}
+.mascot-switch .mascot-motion-arrows.is-playing {
+  opacity: 1;
+}
+
+.footer-mascot-video {
+  position: absolute !important;
+  left: 50% !important;
+  top: -8% !important;
+  width: 34% !important;
+  height: 58% !important;
+  object-fit: contain !important;
+  transform: scale(1.35);
+  opacity: 1 !important;
+  z-index: 2 !important;
+}
+
+.footer-mascot-video {
+  position: absolute !important;
+  left: 50% !important;
+  top: 4% !important; /* опустили ниже, ближе к жёлтой трапеции */
+  width: 34% !important;
+  height: 58% !important;
+  object-fit: contain !important;
+  transform: scale(1.35);
+  opacity: 1 !important;
+  z-index: 2 !important;
+}
+
+/* Градиентное затемнение боковых карточек в Hero-блоке */
+.hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.4cqw; /* подгоняем под скругление карточек */
+  pointer-events: none; /* чтобы не мешало кликам */
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 5;
+}
+
+/* Левая карточка: затемнение идёт слева направо (от тёмного фона #191919 к прозрачному) */
+.hero-card[data-slot="left"]::after {
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(25, 25, 25, 0.85) 0%,
+    rgba(25, 25, 25, 0) 75%
+  );
+}
+
+/* Правая карточка: затемнение идёт справа налево */
+.hero-card[data-slot="right"]::after {
+  opacity: 1;
+  background: linear-gradient(
+    270deg,
+    rgba(25, 25, 25, 0.85) 0%,
+    rgba(25, 25, 25, 0) 75%
+  );
+}
+
+/* ===== Мобильный адаптив (по макету Figma) ===== */
+@media (max-width: 768px) {
+  .ding-canvas {
+    width: 100%;
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  /* Шапка */
+  .header {
+    position: relative;
+    height: 64px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+  .logo {
+    position: static;
+    width: 105px;
+  }
+  .login {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 8px 18px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  /* Все секции переводим в обычный поток */
+  .hero,
+  .feature,
+  .rarity,
+  .footer {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    height: auto !important;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 20px;
+  }
+
+  /* 1. Первый экран: сначала карточки, затем заголовок и кнопка */
+  .hero {
+    padding-top: 16px;
+  }
+  .hero-cards-wrap,
+  .hero-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+  }
+  /* Выстраиваем карточки в ряд: левая и правая чуть меньше по краям, центральная крупная */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  .hero-card {
+    width: 100% !important;
+    z-index: 2 !important;
+  }
+  .hero-card[data-slot="left"] {
+    order: 1;
+  }
+  .hero-card[data-slot="center"] {
+    order: 2;
+    z-index: 4 !important;
+  }
+  .hero-card[data-slot="right"] {
+    order: 3;
+  }
+
+  .hero-title {
+    grid-column: 1 / -1;
+    order: 4;
+    position: static;
+    width: 100%;
+    margin-top: 28px;
+    font-size: 36px;
+    line-height: 1.08;
+  }
+  .find-button {
+    grid-column: 1 / -1;
+    order: 5;
+    position: static;
+    width: 85%;
+    max-width: 300px;
+    height: 54px;
+    margin: 22px auto 0;
+    font-size: 18px;
+    border-radius: 99px;
+  }
+
+  /* Общие настройки текстов и картинок для всех блоков */
+  .feature-copy,
+  .rarity-copy {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 360px;
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .block,
+  .stack-cards,
+  .mascot-switch {
+    position: static !important;
+    transform: none !important;
+    width: 82% !important;
+    max-width: 320px;
+    margin-bottom: 24px;
+  }
+
+  /* 2. Второй экран: текст + крупный кот под ним */
+  .feature-one .feature-copy {
+    order: 1;
+    margin-bottom: 20px;
+  }
+  .mascot-switch {
+    order: 2;
+    width: 75% !important;
+    margin-bottom: 0;
+  }
+
+  /* 3. Третий экран (так как кот в потоке выше, здесь остаётся текст) */
+  .feature-two {
+    padding-top: 10px;
+  }
+
+  /* 4, 5, 7, 8 экраны: картинка сверху, текст снизу */
+  .feature-four .stack-cards {
+    order: 1;
+    margin-bottom: 30px;
+  }
+  .feature-four .feature-copy {
+    order: 2;
+  }
+
+  /* 6. Карточки редкостей: выстраиваем в аккуратный ряд */
+  .rarity-cards {
+    position: static;
+    height: auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .rarity-card {
+    position: static !important;
+    width: 31% !important;
+    height: auto !important;
+    aspect-ratio: 426 / 575;
+  }
+
+  /* 9. Футер */
+  .footer {
+    margin-top: 30px;
+    padding: 40px 20px 30px;
+    background: var(--yellow);
+    clip-path: polygon(0 12%, 100% 0, 100% 100%, 0% 100%);
+  }
+  .footer-shape {
+    display: none;
+  }
+  .footer-button {
+    position: static;
+    width: 85%;
+    max-width: 280px;
+    height: 52px;
+    background: #191919;
+    color: var(--yellow);
+    font-size: 18px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+  }
+  .footer-mascot-video {
+    position: static !important;
+    width: 180px !important;
+    height: 180px !important;
+    transform: none !important;
+    margin: 10px 0;
+  }
+  .footer-brand {
+    position: static;
+    width: auto;
+    font-size: 36px;
+    margin-top: 10px;
+  }
+  .footer-address,
+  .footer-contact {
+    position: static;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 12px;
+  }
+}
