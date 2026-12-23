@@ -5,106 +5,106 @@
   if (!window.gsap || !window.ScrollTrigger || reduceMotion) return;
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 769px)", () => {
-    const $ = (s) => document.querySelector(s);
-    const all = (s) => gsap.utils.toArray(s);
 
-    // 1. Hero: три карточки по очереди открываются, показывают видео и меняются местами
-    const cards = [...document.querySelectorAll(".hero-card")];
-    const slot = {
-      left: { left: "39.2%", top: "2.05%", width: "17.2%", zIndex: 2 },
-      center: { left: "59.1%", top: "2.75%", width: "20.1%", zIndex: 4 },
-      right: { left: "80.1%", top: "2.05%", width: "17.2%", zIndex: 2 },
-    };
-    let heroTimer = null;
+  const $ = (s) => document.querySelector(s);
+  const all = (s) => gsap.utils.toArray(s);
 
-    const playCard = (card) => {
-      const video = card.querySelector("video");
-      if (!video) return;
-      const src = video.dataset.videoSrc;
-      if (src && !video.src) {
-        video.src = src;
-        video.load();
-      }
-      video.muted = true;
-      video.playsInline = true;
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {});
-      }
-    };
+  // 1. Hero: три карточки по очереди открываются, показывают видео и меняются местами
+  const cards = [...document.querySelectorAll(".hero-card")];
+  const slot = {
+    left: { left: "39.2%", top: "2.05%", width: "17.2%", zIndex: 2 },
+    center: { left: "59.1%", top: "2.75%", width: "20.1%", zIndex: 4 },
+    right: { left: "80.1%", top: "2.05%", width: "17.2%", zIndex: 2 },
+  };
+  let heroTimer = null;
 
-    const pauseCard = (card) => {
-      const video = card.querySelector("video");
-      if (video) {
-        video.pause();
-        try {
-          video.currentTime = 0;
-        } catch (_) {}
-      }
-    };
+  const playCard = (card) => {
+    const video = card.querySelector("video");
+    if (!video) return;
+    const src = video.dataset.videoSrc;
+    if (src && !video.src) {
+      video.src = src;
+      video.load();
+    }
+    video.muted = true;
+    video.playsInline = true;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {});
+    }
+  };
 
-    const heroCycle = () => {
-      const center = cards.find((c) => c.dataset.slot === "center");
-      if (!center) return;
-      const inner = center.querySelector(".hero-card-inner");
-      const tl = gsap.timeline({
-        onComplete: () => {
-          const oldLeft = cards.find((c) => c.dataset.slot === "left");
-          const oldRight = cards.find((c) => c.dataset.slot === "right");
-          pauseCard(center);
-          const moves = [
-            [center, "left"],
-            [oldLeft, "right"],
-            [oldRight, "center"],
-          ];
-          moves.forEach(([card, nextSlot]) =>
-            gsap.to(card, {
-              ...slot[nextSlot],
-              duration: 0.72,
-              ease: "power2.inOut",
-            }),
-          );
-          gsap.delayedCall(0.74, () => {
-            moves.forEach(([card, nextSlot]) => {
-              card.dataset.slot = nextSlot;
-            });
-            gsap.set(inner, { rotateY: 0 });
-            heroTimer = window.setTimeout(heroCycle, 650);
+  const pauseCard = (card) => {
+    const video = card.querySelector("video");
+    if (video) {
+      video.pause();
+      try {
+        video.currentTime = 0;
+      } catch (_) {}
+    }
+  };
+
+  const heroCycle = () => {
+    const center = cards.find((c) => c.dataset.slot === "center");
+    if (!center) return;
+    const inner = center.querySelector(".hero-card-inner");
+    const tl = gsap.timeline({
+      onComplete: () => {
+        const oldLeft = cards.find((c) => c.dataset.slot === "left");
+        const oldRight = cards.find((c) => c.dataset.slot === "right");
+        pauseCard(center);
+        const moves = [
+          [center, "left"],
+          [oldLeft, "right"],
+          [oldRight, "center"],
+        ];
+        moves.forEach(([card, nextSlot]) =>
+          gsap.to(card, {
+            ...slot[nextSlot],
+            duration: 0.72,
+            ease: "power2.inOut",
+          }),
+        );
+        gsap.delayedCall(0.74, () => {
+          moves.forEach(([card, nextSlot]) => {
+            card.dataset.slot = nextSlot;
           });
-        },
-      });
-      tl.to(inner, { rotateY: 90, duration: 0.34, ease: "power2.in" })
-        .add(() => playCard(center))
-        .to(inner, { rotateY: 180, duration: 0.34, ease: "power2.out" })
-        .to({}, { duration: 10 })
-        .to(inner, { rotateY: 270, duration: 0.34, ease: "power2.in" })
-        .add(() => pauseCard(center))
-        .to(inner, { rotateY: 360, duration: 0.34, ease: "power2.out" });
-    };
-
-    ScrollTrigger.create({
-      trigger: "#hero",
-      start: "top 80%",
-      end: "bottom top",
-      onEnter: () => {
-        if (!heroTimer) heroCycle();
-      },
-      onEnterBack: () => {
-        if (!heroTimer) heroCycle();
-      },
-      onLeave: () => {
-        window.clearTimeout(heroTimer);
-        heroTimer = null;
-        cards.forEach(pauseCard);
-      },
-      onLeaveBack: () => {
-        window.clearTimeout(heroTimer);
-        heroTimer = null;
-        cards.forEach(pauseCard);
+          gsap.set(inner, { rotateY: 0 });
+          heroTimer = window.setTimeout(heroCycle, 650);
+        });
       },
     });
+    tl.to(inner, { rotateY: 90, duration: 0.34, ease: "power2.in" })
+      .add(() => playCard(center))
+      .to(inner, { rotateY: 180, duration: 0.34, ease: "power2.out" })
+      .to({}, { duration: 10 })
+      .to(inner, { rotateY: 270, duration: 0.34, ease: "power2.in" })
+      .add(() => pauseCard(center))
+      .to(inner, { rotateY: 360, duration: 0.34, ease: "power2.out" });
+  };
 
+  ScrollTrigger.create({
+    trigger: "#hero",
+    start: "top 80%",
+    end: "bottom top",
+    onEnter: () => {
+      if (!heroTimer) heroCycle();
+    },
+    onEnterBack: () => {
+      if (!heroTimer) heroCycle();
+    },
+    onLeave: () => {
+      window.clearTimeout(heroTimer);
+      heroTimer = null;
+      cards.forEach(pauseCard);
+    },
+    onLeaveBack: () => {
+      window.clearTimeout(heroTimer);
+      heroTimer = null;
+      cards.forEach(pauseCard);
+    },
+  });
+  mm.add("(min-width: 769px)", () => {
     // 2. Плавное появление текстов
     all(".feature-copy, .rarity-copy").forEach((el) => {
       if (el.closest(".feature-four")) return;
