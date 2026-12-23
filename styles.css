@@ -903,3 +903,54 @@ button {
     margin-top: 12px;
   }
 }
+
+/* ===== Фикс мобильной версии для iPhone / Safari ===== */
+@media (max-width: 768px) {
+  /* 1. Чиним раздутую стопку карточек в 5-м блоке */
+  .stack-cards {
+    position: relative !important;
+    width: 68% !important;
+    max-width: 260px !important;
+    aspect-ratio: 426 / 575 !important;
+    height: auto !important;
+    margin: 10px auto 34px !important;
+  }
+  .stack-cards img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* 2. Показываем кота на 2-м экране и в футере на iPhone (где .webm не играет) */
+  .mascot-switch {
+    width: 65% !important;
+    max-width: 240px !important;
+    margin: 10px auto 0 !important;
+  }
+  .mascot-switch .mascot-default {
+    display: block !important;
+    position: relative !important;
+    opacity: 1 !important;
+    width: 100% !important;
+  }
+  .footer-mascot-video {
+    display: block !important;
+    width: 150px !important;
+    height: 150px !important;
+    margin: 12px auto !important;
+    background: url("assets/Defaultding.svg") center / contain no-repeat;
+  }
+
+  /* 3. Делаем нормальный размер карточек в Hero-блоке */
+  .hero {
+    display: grid !important;
+    grid-template-columns: 1fr 1.25fr 1fr !important;
+    gap: 8px !important;
+    padding: 16px 16px 32px !important;
+  }
+  .hero-card {
+    aspect-ratio: 426 / 575 !important;
+  }
+}
