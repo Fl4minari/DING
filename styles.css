@@ -904,30 +904,165 @@ button {
   }
 }
 
-/* ===== Фикс мобильной версии для iPhone / Safari ===== */
+/* ===== Финальный мобильный адаптив (iPhone / Android) ===== */
 @media (max-width: 768px) {
-  /* 1. Чиним раздутую стопку карточек в 5-м блоке */
-  .stack-cards {
-    position: relative !important;
-    width: 68% !important;
-    max-width: 260px !important;
-    aspect-ratio: 426 / 575 !important;
-    height: auto !important;
-    margin: 10px auto 34px !important;
-  }
-  .stack-cards img {
-    position: absolute !important;
-    inset: 0 !important;
+  .ding-canvas {
     width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
   }
 
-  /* 2. Показываем кота на 2-м экране и в футере на iPhone (где .webm не играет) */
+  /* Шапка */
+  .header {
+    position: relative !important;
+    inset: auto !important;
+    height: 68px !important;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+  .logo {
+    position: static !important;
+    width: 105px !important;
+  }
+  .login {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 8px 18px !important;
+    font-size: 15px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Все секции в обычном потоке */
+  .feature,
+  .rarity,
+  .footer {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    height: auto !important;
+    width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 20px;
+  }
+
+  /* 1. Первый экран: 3 карточки в ряд + заголовок + кнопка */
+  .hero {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    height: auto !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1.25fr 1fr !important;
+    gap: 10px !important;
+    align-items: center;
+    padding: 16px 16px 36px !important;
+  }
+  .hero-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    aspect-ratio: 426 / 575 !important;
+    z-index: 2 !important;
+  }
+  .hero-card[data-slot="left"] {
+    order: 1;
+  }
+  .hero-card[data-slot="center"] {
+    order: 2;
+    z-index: 4 !important;
+  }
+  .hero-card[data-slot="right"] {
+    order: 3;
+  }
+
+  .hero-card-inner,
+  .hero-card-face,
+  .hero-card-face img,
+  .hero-card-face video {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 12px;
+  }
+
+  .hero-title {
+    grid-column: 1 / -1;
+    order: 4;
+    position: static !important;
+    width: 100% !important;
+    margin-top: 26px !important;
+    font-size: 36px !important;
+    line-height: 1.08 !important;
+  }
+  .find-button {
+    grid-column: 1 / -1;
+    order: 5;
+    position: static !important;
+    width: 85% !important;
+    max-width: 300px !important;
+    height: 54px !important;
+    margin: 20px auto 0 !important;
+    font-size: 18px !important;
+    border-radius: 99px !important;
+  }
+
+  /* Тексты */
+  .feature-copy,
+  .rarity-copy {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 350px !important;
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Блоки интерфейса (4, 7, 8 экраны) */
+  .block {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    width: 88% !important;
+    max-width: 330px !important;
+    margin: 0 auto 24px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* 2. Второй экран: текст + кот */
+  .feature-one .feature-copy {
+    order: 1;
+    margin-bottom: 24px !important;
+  }
   .mascot-switch {
+    order: 2;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
     width: 65% !important;
     max-width: 240px !important;
-    margin: 10px auto 0 !important;
+    margin: 0 auto !important;
   }
   .mascot-switch .mascot-default {
     display: block !important;
@@ -935,22 +1070,103 @@ button {
     opacity: 1 !important;
     width: 100% !important;
   }
+
+  /* 3. Третий экран */
+  .feature-two {
+    padding-top: 8px !important;
+  }
+
+  /* 5. Стопка карточек (строго по центру, без уезда вправо) */
+  .feature-four .stack-cards {
+    order: 1;
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 66% !important;
+    max-width: 240px !important;
+    aspect-ratio: 426 / 575 !important;
+    height: auto !important;
+    margin: 0 auto 32px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .feature-four .stack-cards img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  .feature-four .feature-copy {
+    order: 2;
+  }
+
+  /* 6. Карточки редкостей в ряд */
+  .rarity-cards {
+    position: static !important;
+    height: auto !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px !important;
+  }
+  .rarity-card {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 31% !important;
+    height: auto !important;
+    aspect-ratio: 426 / 575 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* 9. Футер (ровный жёлтый блок с котом и контактами) */
+  .footer {
+    margin-top: 24px !important;
+    padding: 48px 20px 36px !important;
+    background: var(--yellow) !important;
+    clip-path: polygon(0 8%, 100% 0, 100% 100%, 0% 100%);
+  }
+  .footer-shape {
+    display: none !important;
+  }
+  .footer-button {
+    position: static !important;
+    width: 85% !important;
+    max-width: 280px !important;
+    height: 52px !important;
+    background: #191919 !important;
+    color: var(--yellow) !important;
+    font-size: 18px !important;
+    border-radius: 99px !important;
+    margin-bottom: 20px !important;
+  }
   .footer-mascot-video {
+    position: static !important;
     display: block !important;
     width: 150px !important;
     height: 150px !important;
-    margin: 12px auto !important;
+    transform: none !important;
+    margin: 8px auto 12px !important;
     background: url("assets/Defaultding.svg") center / contain no-repeat;
   }
-
-  /* 3. Делаем нормальный размер карточек в Hero-блоке */
-  .hero {
-    display: grid !important;
-    grid-template-columns: 1fr 1.25fr 1fr !important;
-    gap: 8px !important;
-    padding: 16px 16px 32px !important;
+  .footer-brand {
+    position: static !important;
+    width: auto !important;
+    font-size: 36px !important;
+    margin-top: 6px !important;
+    opacity: 1 !important;
   }
-  .hero-card {
-    aspect-ratio: 426 / 575 !important;
+  .footer-address,
+  .footer-contact {
+    position: static !important;
+    width: 100% !important;
+    font-size: 16px !important;
+    margin-top: 10px !important;
+    opacity: 1 !important;
   }
 }

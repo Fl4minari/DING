@@ -22,8 +22,16 @@
       const video = card.querySelector("video");
       if (!video) return;
       const src = video.dataset.videoSrc;
-      if (src && !video.src) video.src = src;
-      if (video.src) video.play().catch(() => {});
+      if (src && !video.src) {
+        video.src = src;
+        video.load();
+      }
+      video.muted = true;
+      video.playsInline = true;
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
     };
 
     const pauseCard = (card) => {
